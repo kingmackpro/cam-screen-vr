@@ -1,7 +1,6 @@
 """Shared, game-independent tracking and controller data models."""
 
 from dataclasses import dataclass, field
-from typing import Optional
 
 
 @dataclass(frozen=True)
@@ -23,7 +22,7 @@ class TrackingFrame:
     pose: list[Point] = field(default_factory=list)
     left_hand: list[Point] = field(default_factory=list)
     right_hand: list[Point] = field(default_factory=list)
-    head_center: Optional[Point] = None
+    head_center: Point | None = None
     tracking_ok: bool = False
 
 
